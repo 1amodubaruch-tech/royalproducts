@@ -1,0 +1,1428 @@
+/* ==========================================================================
+   2026 BLACK & GOLD BACKGROUND ARCHITECTURE
+   ========================================================================== */
+
+:root {
+    --obsidian-black: #000000;
+    --deep-slate: #0f172a;
+    --gold-metallic: linear-gradient(135deg, #00f80c 0%, #fcf6ba 50%, #04ff3b 100%);
+    --gold-soft: rgba(212, 175, 55, 0.1);
+}
+
+body, html {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    min-height: 100vh;
+    /* Luxury Spotlight Effect: Darker at edges, slightly lighter in center */
+    background: radial-gradient(circle at center, #111111 0%, #050505 100%);
+    color: #ffffff;
+    font-family: 'Inter', sans-serif;
+    overflow-x: hidden;
+}
+
+/* Background Texture Layer (Faint Gold Grain) */
+body::before {
+    content: "";
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    /* This adds a very subtle "noise" or texture to make the black look like premium paper/metal */
+    background-image: url('https://www.transparenttextures.com/patterns/carbon-fibre.png'); 
+    opacity: 0.03; 
+    pointer-events: none;
+    z-index: 0;
+}
+
+/* Ensure all content sits above the background texture */
+nav, main, .offcanvas {
+    position: relative;
+    z-index: 1;
+}
+
+/* ==========================================================================
+   GOLDEN ACCENTS
+   ========================================================================== */
+
+/* Gold Border for the Hero Card */
+.hero-card {
+    background: rgba(10, 10, 10, 0.8) !important;
+    border: 1px solid #00f821 !important; /* Solid Gold Edge */
+    box-shadow: 0 0 40px rgba(19, 255, 11, 0.15); /* Gold Glow */
+    backdrop-filter: blur(20px);
+}
+
+/* Metallic Text Effect for Titles */
+.hero-text {
+    background: var(--gold-metallic);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    filter: drop-shadow(0 0 10px rgba(191, 149, 63, 0.3));
+}
+
+
+
+/* Project: Royal Paper & Plastic - Luxury 2026 Edition
+   Focus: Gold/Black Metallic Accents & Full-Screen Navigation
+*/
+
+:root {
+    --gold-gradient: linear-gradient(90deg, #d5ff18, #33ff00, #52ff02, #fbf5b7, #fff3df);
+    --obsidian: #050505;
+    --glass-black: rgba(0, 0, 0, 0.85);
+    --accent-gold: #08f728;
+}
+
+/* ==========================================================================
+   FIXED NAVBAR ARCHITECTURE (MOBILE OPTIMIZED)
+   ========================================================================== */
+
+/* ==========================================================================
+   ROYAL 2026 NAVIGATION ARCHITECTURE (Centered & Fixed)
+   ========================================================================== */
+
+/* --- 1. THREE-COLOR METALLIC BRANDING --- */
+.navbar-brand {
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    /* Three-color gradient: Gold -> White Gold -> Deep Gold */
+    background: linear-gradient(90deg, #bf953f 0%, #fcf6ba 50%, #b38728 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    font-size: clamp(1.2rem, 3vw, 1.8rem);
+    filter: drop-shadow(0 2px 4px rgba(0,0,0,0.3));
+}
+
+/* --- 2. THE COMPACT MOBILE DROPDOWN --- */
+.custom-nav-dropdown {
+    background: rgba(10, 10, 10, 0.98) !important;
+    backdrop-filter: blur(15px);
+    border: 1px solid rgba(212, 175, 55, 0.4) !important;
+    border-radius: 15px !important;
+    padding: 10px !important;
+    min-width: 200px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.8);
+    margin-top: 10px !important;
+    animation: menuFadeIn 0.3s ease forwards;
+}
+
+.custom-nav-dropdown .dropdown-item {
+    color: #ffffff !important;
+    padding: 12px 20px;
+    font-weight: 500;
+    transition: all 0.2s ease;
+    border-radius: 8px;
+}
+
+.custom-nav-dropdown .dropdown-item:hover {
+    background: rgba(212, 175, 55, 0.1) !important;
+    color: #d4af37 !important;
+    transform: translateX(5px);
+}
+
+@keyframes menuFadeIn {
+    from { opacity: 0; transform: translateY(-10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* --- 3. WIDE SCREEN LUXURY HEADER --- */
+@media (min-width: 992px) {
+    .glass-nav {
+        /* Not just dark: adding a subtle vertical gradient and inner glow */
+        background: linear-gradient(180deg, 
+            rgba(20, 136, 26, 0.9)0%, 
+            rgba(10, 10, 10, 0.8) 100%
+        ) !important;
+        padding: 1.2rem 0;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        box-shadow: inset 0 1px 0 rgba(255,255,255,0.1);
+        transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    /* State when user scrolls down */
+    .glass-nav.scrolled {
+        padding: 0.6rem 0;
+        background: rgba(29, 28, 28, 0.98) !important;
+        border-bottom: 1px solid rgba(191, 149, 63, 0.4);
+        box-shadow: 0 10px 30px rgba(41, 233, 35, 0.8);
+    }
+}
+
+
+/* --- WIDE SCREEN NAV CONTENT ENHANCEMENT --- */
+@media (min-width: 992px) {
+    /* 1. Increase the Desktop Nav Links (The ones visible on header) */
+    .glass-nav .nav-link.btn-custom {
+        font-size: 1.1rem !important; /* Larger text for desktop buttons */
+        padding: 0.8rem 1.8rem !important; /* Wider, taller buttons */
+        letter-spacing: 2px !important; /* More premium spacing */
+    }
+
+    /* 2. Increase the Dropdown Menu Size (If used on desktop) */
+    .custom-nav-dropdown {
+        min-width: 350px !important; /* Much wider dropdown card */
+        padding: 1.5rem !important;
+    }
+
+    /* 3. Increase the size of the links inside the dropdown */
+    .custom-nav-dropdown .dropdown-item {
+        font-size: 1.5rem !important; /* Large, bold links */
+        padding: 15px 25px !important;
+        margin-bottom: 10px;
+    }
+
+    /* 4. More dramatic hover for wide screens */
+    .custom-nav-dropdown .dropdown-item:hover {
+        padding-left: 35px !important;
+        background: rgba(212, 175, 55, 0.15) !important;
+        transform: scale(1.02);
+    }
+}
+
+
+/* ==========================================================================
+   OUR GOAL SECTION STYLES
+   ========================================================================== */
+/* Goal Section Global */
+.goal-section {
+    background: radial-gradient(circle at top right, rgba(191, 149, 63, 0.05), transparent);
+}
+
+.border-start-gold {
+    border-left: 3px solid #bf953f;
+}
+
+/* Objective Cards */
+.objective-card {
+    background: rgba(255, 255, 255, 0.02);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    padding: 40px 30px;
+    border-radius: 24px;
+    height: 100%;
+    position: relative;
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    overflow: hidden;
+}
+
+.objective-card:hover {
+    background: rgba(191, 149, 63, 0.05);
+    border-color: #bf953f;
+    transform: translateY(-10px);
+}
+
+.obj-icon {
+    font-size: 2.5rem;
+    color: #bf953f;
+    margin-bottom: 20px;
+}
+
+.objective-card h4 {
+    color: #fff;
+    font-weight: 700;
+    margin-bottom: 15px;
+}
+
+.objective-card p {
+    font-size: 0.9rem;
+    color: #a0a0a0;
+    line-height: 1.6;
+}
+
+.obj-badge {
+    display: inline-block;
+    padding: 5px 15px;
+    background: rgba(255, 255, 255, 0.05);
+    color: #fff;
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    border-radius: 50px;
+    margin-top: 20px;
+}
+
+.gold-bg { background: #bf953f; color: #000; font-weight: 700; }
+
+/* Active Pillar Focus */
+.active-pillar {
+    border-color: rgba(191, 149, 63, 0.3);
+    box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+}
+
+/* Metric Animations */
+.metric-value {
+    font-size: 3rem;
+    font-weight: 800;
+    color: #fff;
+}
+
+/* Ensure the cards have a starting and ending state */
+.reveal-card {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: all 0.8s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.reveal-card.active {
+    opacity: 1 !important;
+    transform: translateY(0) !important;
+}
+
+
+/* ==========================================================================
+   HERO CARD SPECIFIC STYLES (2026 DESIGN)
+   ========================================================================== */
+
+/* Wrapper to push content below the fixed nav */
+.content-wrapper {
+    padding-top: 80px; /* Adjust based on your navbar height */
+}
+
+.hero-card {
+    position: relative;
+    width: 100%;
+    max-width: 900px;
+    min-height: 450px;
+    border-radius: 30px;
+    overflow: hidden; /* Keeps the background image inside the rounded corners */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 3rem;
+    
+    /* 2026 Luxury Border: Gold & Black Blend */
+    background: var(--obsidian); 
+    border: 1px solid rgb(39, 230, 14);
+    box-shadow: 0 25px 50px rgba(0, 0, 0, 0.6), 
+                0 0 15px rgba(251, 255, 249, 0.281);
+}
+
+/* The Faint Background Image inside the Card */
+.hero-card::before {
+    content: "";
+    position: absolute;
+    top: 0; 
+    left: 0; 
+    right: 0; 
+    bottom: 0;
+    /* Replace URL with your actual paper/plastic texture image */
+    background-image: url('https://images.unsplash.com/photo-1589939705384-5185137a7f0f?q=80&w=2070');
+    background-size: cover;
+    background-position: center;
+    opacity: 0.15; /* This makes the picture "faint" */
+    filter: grayscale(100%); /* Optional: makes it look more professional */
+    z-index: 1;
+}
+
+/* Ensures text stays above the background image */
+.hero-card-content {
+    position: relative;
+    z-index: 2;
+}
+
+/* Hero Typography Refinement */
+.hero-text {
+    font-size: clamp(2.5rem, 8vw, 4.5rem);
+    font-weight: 900;
+    margin-bottom: 1rem;
+    /* Luxury Gold Gradient Text */
+    background: linear-gradient(135deg, #ffffff 30%, #000000 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    letter-spacing: -1px;
+}
+
+.hero-subtext {
+    color: #f8fafc;
+    font-size: 1.2rem;
+    max-width: 600px;
+    margin: 0 auto;
+    opacity: 0.9;
+    letter-spacing: 0.5px;
+}
+
+/* Animations */
+.animate-fade-in {
+    animation: cardEntrance 1.2s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+}
+
+@keyframes cardEntrance {
+    from { 
+        opacity: 0; 
+        transform: scale(0.95) translateY(30px); 
+    }
+    to { 
+        opacity: 1; 
+        transform: scale(1) translateY(0); 
+    }
+}
+
+
+
+/* --- Progress Section Styles --- */
+.progress-section {
+    padding: 100px 0;
+    overflow: hidden;
+}
+
+.section-label {
+    color: #84ff09;
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 4px;
+    margin-bottom: 10px;
+}
+
+.progress-heading {
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    font-weight: 800;
+    margin-bottom: 20px;
+}
+
+.progress-subtext {
+    color: #94a3b8;
+    max-width: 600px;
+    font-size: 1.1rem;
+    font-weight: 300;
+}
+
+/* --- Pillar Card Layout --- */
+.pillar-card {
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(212, 175, 55, 0.1);
+    padding: 40px;
+    border-radius: 24px;
+    height: 100%;
+    position: relative;
+    transition: all 0.5s ease;
+    backdrop-filter: blur(10px);
+}
+
+.pillar-card:hover {
+    background: rgba(212, 175, 55, 0.05);
+    border-color: #3cff00;
+    transform: translateY(-10px);
+    box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+}
+
+.pillar-icon {
+    font-size: 1.5rem;
+    font-weight: 900;
+    background: var(--gold-gradient);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin-bottom: 20px;
+}
+
+.pillar-title {
+    font-size: 1.5rem;
+    font-weight: 700;
+    margin-bottom: 15px;
+    color: #fff;
+}
+
+.pillar-text {
+    color: #cbd5e1;
+    font-size: 0.95rem;
+    line-height: 1.6;
+}
+
+.pillar-line {
+    width: 30px;
+    height: 2px;
+    background: var(--gold-gradient);
+    margin-top: 20px;
+    transition: width 0.4s ease;
+}
+
+.pillar-card:hover .pillar-line {
+    width: 100%;
+}
+
+/* --- Appear/Disappear Animation States --- */
+.reveal-card {
+    opacity: 0;
+    transform: translateY(50px) scale(0.9);
+    transition: all 0.8s cubic-bezier(0.17, 0.67, 0.83, 0.67);
+}
+
+.reveal-card.active {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+}
+
+
+/* ==========================================================================
+   SPACING OPTIMIZATION: CLOSING THE GAPS
+   ========================================================================== */
+
+/* 1. Reduce top offset for the first section below the fixed nav */
+.goal-section {
+    padding-top: 80px; /* Reduced from 100px */
+    padding-bottom: 0px; 
+    background: transparent;
+    position: relative;
+}
+
+/* 2. Remove gap between Mission and Hero Card */
+.content-wrapper {
+    padding-top: 0px; 
+    margin-top: -20px; /* Pulls hero card slightly up into mission space */
+}
+
+/* 3. Tighten the interior of the Goal/Mission wrapper */
+.goal-wrapper {
+    background: rgba(255, 255, 255, 0.02);
+    border: 1px solid rgba(212, 175, 55, 0.2);
+    border-radius: 40px;
+    padding: 40px 60px; /* Reduced vertical padding from 60px */
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+    box-shadow: 0 40px 80px rgba(0, 0, 0, 0.5);
+}
+
+/* 4. Reduce gap between Metrics and Content */
+.goal-metrics {
+    display: flex;
+    gap: 60px;
+    border-top: 1px solid rgba(212, 175, 55, 0.1);
+    padding-top: 20px; /* Reduced from 35px */
+    margin-top: 20px;
+}
+
+/* 5. Bring the Progress Section closer to the Hero Card */
+.progress-section {
+    padding-top: 40px; /* Reduced from 100px */
+    padding-bottom: 60px; /* Reduced from 100px */
+    overflow: hidden;
+}
+
+/* 6. Tighten the space inside Pillar Cards */
+.pillar-card {
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(212, 175, 55, 0.1);
+    padding: 30px; /* Reduced from 40px */
+    border-radius: 24px;
+    height: 100%;
+    position: relative;
+    transition: all 0.5s ease;
+    backdrop-filter: blur(10px);
+}
+
+/* 7. Ensure row margins don't create extra dead space */
+.row {
+    margin-bottom: 0 !important;
+}
+
+.mb-5 {
+    margin-bottom: 2rem !important; /* Tightened from default Bootstrap 3rem */
+}
+
+/* Responsive adjustment for even tighter mobile view */
+@media (max-width: 991px) {
+    .goal-section { padding-top: 70px; }
+    .goal-wrapper { padding: 30px; }
+    .progress-section { padding-top: 30px; padding-bottom: 40px; }
+    .pillar-card { padding: 25px; }
+}
+
+
+/* --- Professional Industry Cards with Background Images --- */
+.industry-section {
+    padding: 60px 0;
+    background: transparent;
+}
+
+.industry-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 20px;
+}
+
+.industry-item {
+    position: relative;
+    height: 300px; /* Uniform card height */
+    background: var(--obsidian);
+    border: 1px solid rgba(212, 175, 55, 0.2);
+    border-radius: 20px;
+    overflow: hidden;
+    display: flex;
+    align-items: flex-end; /* Keeps text at the bottom or center based on preference */
+    padding: 30px;
+    transition: all 0.5s cubic-bezier(0.25, 1, 0.5, 1);
+    z-index: 1;
+}
+
+/* The Faint Background Image Layer */
+.industry-item::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-size: cover;
+    background-position: center;
+    opacity: 0.18; /* This makes the image "Faint" */
+    filter: grayscale(100%);
+    transition: all 0.6s ease;
+    z-index: -1;
+}
+
+/* Assign unique images to each card via child selector (or use inline styles in HTML) */
+.industry-item:nth-child(1)::before { background-image: url('https://images.unsplash.com/photo-1547514701-42782101795e?q=80&w=1000'); } /* Food */
+.industry-item:nth-child(2)::before { background-image: url('https://images.unsplash.com/photo-1558769132-cb1aea458c5e?q=80&w=1000'); } /* Textile */
+.industry-item:nth-child(3)::before { background-image: url('https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?q=80&w=1000'); } /* Manufacturing */
+.industry-item:nth-child(4)::before { background-image: url('https://images.unsplash.com/photo-1556742044-3c52d6e88c62?q=80&w=1000'); } /* Consumer */
+.industry-item:nth-child(5)::before { background-image: url('https://images.unsplash.com/photo-1566576721346-d4a3b4eaad5b?q=80&w=1000'); } /* E-commerce */
+
+/* Hover Effects */
+.industry-item:hover {
+    transform: translateY(-10px);
+    border-color: #27ff13;
+    box-shadow: 0 15px 35px rgba(63, 191, 74, 0.2);
+}
+
+.industry-item:hover::before {
+    opacity: 0.3; /* Image becomes slightly clearer on hover */
+    filter: grayscale(0%); /* Optional: adds a splash of color on hover */
+    transform: scale(1.1); /* Subtle zoom effect */
+}
+
+/* Bold Typography on top of faint image */
+.industry-content {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+}
+
+.industry-number {
+    font-size: 0.8rem;
+    font-weight: 800;
+    color: #02db14;
+    letter-spacing: 2px;
+    margin-bottom: 10px;
+    display: block;
+}
+
+.industry-item h4 {
+    font-size: 1.6rem;
+    font-weight: 900;
+    color: #ffffff;
+    margin-bottom: 12px;
+    text-shadow: 0 2px 10px rgba(0,0,0,0.8); /* Ensures text "pops" from image */
+}
+
+.industry-item p {
+    font-size: 0.95rem;
+    color: #e2e8f0;
+    line-height: 1.5;
+    font-weight: 400;
+    margin: 0;
+    opacity: 0.9;
+}
+
+
+/* --- Full-Width Luxury Footer --- */
+.luxury-footer {
+    width: 100%;
+    background: var(--glass-black);
+    backdrop-filter: blur(20px);
+    border-top: 2px solid transparent;
+    border-image: var(--gold-gradient) 1;
+    padding: 40px 0 20px 0;
+    margin-top: 60px;
+}
+
+.footer-brand {
+    font-size: 1.5rem;
+    font-weight: 800;
+    text-decoration: none;
+    color: #fff;
+}
+
+.footer-tagline {
+    font-size: 0.8rem;
+    color: #1350a5;
+    margin-top: 10px;
+}
+
+.footer-links {
+    list-style: none;
+    padding: 0;
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+}
+
+.footer-links a {
+    color: #fff;
+    text-decoration: none;
+    font-size: 0.9rem;
+    transition: color 0.3s;
+}
+
+.footer-links a:hover {
+    color: #73ff00;
+}
+
+.copyright {
+    font-size: 0.75rem;
+    color: #64748b;
+    margin-top: 10px;
+}
+
+/* --- Entrance Animation --- */
+.reveal-industry {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: all 0.6s ease-out;
+}
+
+.reveal-industry.active {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+
+
+/* --- Contact Page Specifics --- */
+.contact-hero {
+    padding: 150px 0 60px 0;
+    background: radial-gradient(circle at top, rgba(191, 149, 63, 0.1) 0%, transparent 70%);
+}
+
+.contact-info-card, .contact-form-wrapper {
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(212, 175, 55, 0.1);
+    padding: 40px;
+    border-radius: 24px;
+    backdrop-filter: blur(15px);
+}
+
+.icon-box {
+    width: 50px;
+    height: 50px;
+    background: rgba(191, 149, 63, 0.1);
+    border: 1px solid #20ff02;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #81d631;
+    font-size: 1.2rem;
+}
+
+/* Luxury Inputs */
+.form-control, .form-select {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    color: white;
+    padding: 12px 15px;
+    border-radius: 10px;
+    transition: all 0.3s;
+}
+
+.form-control:focus, .form-select:focus {
+    background: rgba(255, 255, 255, 0.08);
+    border-color: #000000;
+    box-shadow: 0 0 15px rgba(191, 149, 63, 0.2);
+    color: white;
+}
+
+.btn-gold-fill {
+    background: linear-gradient(135deg, #000000, #d4c0c0, #1eff00);
+    border: none;
+    padding: 15px;
+    border-radius: 10px;
+    font-weight: 700;
+    color: #000;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    transition: transform 0.3s;
+}
+
+.btn-gold-fill:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 20px rgba(3, 236, 42, 0.747);
+}
+
+
+
+/* Portfolio Header */
+.portfolio-hero {
+    padding: 180px 0 100px 0;
+    background: radial-gradient(circle at center, rgba(63, 191, 63, 0.15) 0%, transparent 70%);
+}
+
+.gold-subtitle {
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    font-size: 0.9rem;
+    font-weight: 300;
+    color: #fcf6ba;
+    margin-top: 15px;
+}
+
+/* Image Effects */
+.product-image-container {
+    position: relative;
+    overflow: hidden;
+    border-radius: 24px;
+    border: 1px solid rgba(74, 191, 63, 0.3);
+}
+
+.product-image-container img {
+    transition: transform 0.8s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.product-image-container:hover img {
+    transform: scale(1.05);
+}
+
+.image-overlay-glow {
+    position: absolute;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: linear-gradient(45deg, rgb(52, 151, 52), transparent);
+    pointer-events: none;
+}
+
+/* Feature Pills */
+.feature-pill {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(212, 175, 55, 0.1);
+    padding: 15px 20px;
+    border-radius: 12px;
+    transition: 0.3s;
+}
+
+.feature-pill:hover {
+    background: rgba(74, 191, 63, 0.158);
+    border-color: #31f101ea;
+    transform: translateX(10px);
+}
+
+.feature-pill span {
+    font-size: 0.9rem;
+    color: #e0e0e0;
+}
+
+
+
+/* Unique Styling for Section 2 */
+.bg-glass-dark {
+    background: rgba(0, 0, 0, 0.349);
+    border-top: 1px solid rgba(191, 149, 63, 0.05);
+    border-bottom: 1px solid rgba(191, 149, 63, 0.05);
+}
+
+.feature-pill-v2 {
+    display: flex;
+    align-items: flex-start;
+    gap: 15px;
+    padding: 20px;
+    background: linear-gradient(90deg, rgba(255, 255, 255, 0.03) 0%, transparent 100%);
+    border-left: 3px solid #3fbf4a;
+    transition: all 0.4s ease;
+}
+
+.feature-pill-v2:hover {
+    background: rgba(63, 191, 84, 0.08);
+    transform: translateX(15px);
+}
+
+.feature-icon {
+    font-size: 1.5rem;
+    color: #3c6b26;
+    background: rgba(191, 149, 63, 0.1);
+    width: 45px;
+    height: 45px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 8px;
+}
+
+.feature-pill-v2 h6 {
+    color: white;
+    margin-bottom: 4px;
+    font-weight: 600;
+}
+
+.feature-pill-v2 p {
+    font-size: 0.85rem;
+    color: #a0a0a0;
+    margin: 0;
+}
+
+/* Reverse Glow Effect */
+.image-overlay-glow-reverse {
+    position: absolute;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: linear-gradient(-45deg, rgba(191, 149, 63, 0.15), transparent);
+    pointer-events: none;
+}
+
+
+/* --- Section 3 Unique Styles --- */
+
+.tech-badge {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    background: rgba(67, 191, 63, 0.9);
+    color: black;
+    padding: 8px 16px;
+    border-radius: 50px;
+    font-size: 0.75rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    z-index: 5;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+}
+
+.feature-grid-v3 {
+    display: flex;
+    flex-direction: column;
+    gap: 1.2rem;
+}
+
+.feature-item-v3 {
+    display: flex;
+    align-items: center;
+    background: rgba(255, 255, 255, 0.02);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    padding: 1.5rem;
+    border-radius: 15px;
+    transition: all 0.3s ease;
+}
+
+.feature-item-v3:hover {
+    background: rgba(191, 149, 63, 0.05);
+    border-color: rgba(63, 191, 80, 0.3);
+    transform: scale(1.02);
+}
+
+.f-icon {
+    font-size: 1.8rem;
+    color: #3fbf45;
+    margin-right: 20px;
+    min-width: 40px;
+}
+
+.f-text {
+    font-size: 0.9rem;
+    color: #d0d0d0;
+    line-height: 1.5;
+}
+
+.f-text strong {
+    color: white;
+    display: block;
+    margin-bottom: 3px;
+    font-size: 1rem;
+}
+
+
+/* --- Section 4 Blueprint Styles --- */
+
+.bg-blueprint-grid {
+    background-image: 
+        linear-gradient(rgba(63, 191, 84, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(191, 149, 63, 0.03) 1px, transparent 1px);
+    background-size: 40px 40px;
+    background-color: #050505;
+}
+
+.border-bottom-gold {
+    border-bottom: 2px solid #54bf3f;
+    padding-bottom: 5px;
+    margin-bottom: 25px;
+}
+
+.options-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1rem;
+}
+
+.option-card {
+    background: rgba(255, 255, 255, 0.03);
+    padding: 20px;
+    border-radius: 12px;
+    position: relative;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    transition: 0.3s;
+}
+
+.option-card:hover {
+    border-color: #43bf3f;
+    background: rgba(99, 191, 63, 0.05);
+}
+
+.option-num {
+    position: absolute;
+    right: 20px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 2rem;
+    font-weight: 900;
+    color: rgba(191, 149, 63, 0.1);
+    transition: 0.3s;
+}
+
+.option-card:hover .option-num {
+    color: rgba(110, 191, 63, 0.3);
+}
+
+.option-card h6 {
+    color: #7dbf3f;
+    margin-bottom: 5px;
+    font-weight: 700;
+}
+
+.option-card p {
+    font-size: 0.85rem;
+    color: #f6faf49a;
+    margin: 0;
+    max-width: 85%;
+}
+
+/* Dimension Line Decorations */
+.dimension-line {
+    position: absolute;
+    background: #0be204;
+    font-size: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #000;
+    font-weight: bold;
+}
+.top-line { top: 10%; left: 20%; width: 60%; height: 2px; }
+.side-line { top: 20%; right: 10%; width: 2px; height: 60%; }
+
+
+
+/* --- Section 5 Heavy-Duty Styles --- */
+
+.strength-indicator {
+    position: absolute;
+    bottom: 25px;
+    left: 25px;
+    background: rgba(0, 0, 0, 0.8);
+    border: 1px solid #bf953f;
+    color: #fff;
+    padding: 10px 20px;
+    border-radius: 8px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.pulse-dot {
+    width: 8px;
+    height: 8px;
+    background: #bf953f;
+    border-radius: 50%;
+    box-shadow: 0 0 10px #bf953f;
+    animation: pulse-gold 2s infinite;
+}
+
+@keyframes pulse-gold {
+    0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(191, 149, 63, 0.7); }
+    70% { transform: scale(1); box-shadow: 0 0 0 10px rgba(191, 149, 63, 0); }
+    100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(191, 149, 63, 0); }
+}
+
+.tech-header {
+    position: relative;
+    padding-bottom: 15px;
+}
+
+.gold-line-grow {
+    height: 3px;
+    width: 60px;
+    background: var(--gold-gradient);
+    margin-top: 8px;
+}
+
+.tech-card {
+    background: rgba(255, 255, 255, 0.03);
+    border-radius: 0 15px 15px 0;
+    border-left: 4px solid #59bf3f;
+    transition: 0.3s;
+}
+
+.tech-card:hover {
+    background: rgba(191, 149, 63, 0.05);
+    transform: scale(1.03);
+}
+
+.tech-card-body {
+    display: flex;
+    padding: 15px;
+    gap: 15px;
+    align-items: flex-start;
+}
+
+.tech-card-body i {
+    font-size: 1.4rem;
+}
+
+.tech-card h6 {
+    margin: 0;
+    color: #fff;
+    font-weight: 700;
+}
+
+.tech-card p {
+    margin: 0;
+    font-size: 0.85rem;
+    color: #888;
+}
+
+
+
+/* --- Professional CTA Styling --- */
+
+.cta-consultation {
+    background: radial-gradient(circle at center, rgba(191, 149, 63, 0.05) 0%, transparent 70%);
+}
+
+.cta-glass-card {
+    background: rgba(255, 255, 255, 0.02);
+    border: 1px solid rgba(63, 191, 74, 0.2);
+    border-radius: 30px;
+    backdrop-filter: blur(10px);
+    position: relative;
+    overflow: hidden;
+}
+
+.cta-icon-box {
+    font-size: 3rem;
+    color: #3fbf3f;
+    display: inline-block;
+    padding: 20px;
+    background: rgba(191, 149, 63, 0.1);
+    border-radius: 50%;
+    border: 1px solid rgba(63, 191, 63, 0.829);
+}
+
+/* The Animated Consult Button */
+.btn-consult {
+    display: inline-flex;
+    align-items: center;
+    background: linear-gradient(135deg, #72bf3f 0%, #0aec02 50%, #bf953f 100%);
+    background-size: 200% auto;
+    color: #000 !important;
+    text-decoration: none;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    padding: 18px 40px;
+    border-radius: 50px;
+    transition: all 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
+    box-shadow: 0 10px 30px rgba(4, 247, 16, 0.3);
+}
+
+.btn-consult:hover {
+    background-position: right center; /* Moves the "shine" across the button */
+    transform: translateY(-5px) scale(1.05);
+    box-shadow: 0 15px 40px rgba(57, 231, 13, 0.5);
+}
+
+.btn-text {
+    margin-right: 15px;
+}
+
+.btn-icon {
+    font-size: 1.2rem;
+    border-left: 1px solid rgba(0, 0, 0, 0.2);
+    padding-left: 15px;
+}
+
+/* Add a subtle shine animation to the card */
+.cta-glass-card::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle, rgba(255, 255, 255, 0.03) 0%, transparent 50%);
+    pointer-events: none;
+}
+
+
+/* Service Card Styling */
+.service-card {
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(191, 149, 63, 0.1);
+    padding: 3rem 2rem;
+    border-radius: 20px;
+    height: 100%;
+    transition: all 0.4s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.service-card:hover {
+    background: rgba(191, 149, 63, 0.05);
+    border-color: #4ebf3f;
+    transform: translateY(-10px);
+}
+
+.service-icon-wrap {
+    font-size: 2.5rem;
+    color: #51ff00;
+    margin-bottom: 1.5rem;
+}
+
+.service-card h3 {
+    font-size: 1.5rem;
+    font-weight: 700;
+    margin-bottom: 1rem;
+    color: #fff;
+}
+
+.service-card p {
+    font-size: 0.9rem;
+    color: #a0a0a0;
+    line-height: 1.6;
+}
+
+.service-list {
+    list-style: none;
+    padding: 0;
+    margin-top: 1.5rem;
+}
+
+.service-list li {
+    font-size: 0.85rem;
+    margin-bottom: 8px;
+    color: #e0e0e0;
+}
+
+/* Process Steps Styling */
+.process-steps {
+    border-left: 1px solid rgba(89, 191, 63, 0.3);
+    padding-left: 30px;
+}
+
+.step-item {
+    position: relative;
+}
+
+.step-num {
+    position: absolute;
+    left: -46px;
+    top: 0;
+    background: #00eb5a;
+    color: #000;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+    font-size: 0.8rem;
+    box-shadow: 0 0 15px rgba(191, 149, 63, 0.4);
+}
+
+
+
+/* Mission Box Styling */
+.mission-box {
+    max-width: 800px;
+    padding: 40px;
+    background: rgba(255, 255, 255, 0.02);
+    border: 1px solid rgba(121, 191, 63, 0.3);
+    border-radius: 20px;
+    backdrop-filter: blur(10px);
+    position: relative;
+}
+
+.mission-box::after {
+    content: '"';
+    position: absolute;
+    bottom: -20px;
+    right: 40px;
+    font-size: 8rem;
+    color: rgba(191, 149, 63, 0.1);
+    font-family: serif;
+}
+
+/* Value Cards */
+.value-card {
+    text-align: center;
+    padding: 40px 25px;
+    background: rgba(10, 10, 10, 0.6);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    border-radius: 20px;
+    transition: 0.4s ease;
+    height: 100%;
+}
+
+.value-card:hover {
+    border-color: #35da14;
+    transform: translateY(-10px);
+    background: rgba(191, 149, 63, 0.05);
+}
+
+.v-icon-circle {
+    width: 70px;
+    height: 70px;
+    background: rgba(191, 149, 63, 0.1);
+    border: 1px solid #5dbf3f;
+    color: #63bf3f;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2rem;
+    margin: 0 auto 20px;
+}
+
+/* Infrastructure Image Stack */
+.infra-image-stack {
+    position: relative;
+    padding: 15px;
+}
+
+.infra-overlay-tag {
+    position: absolute;
+    bottom: 30px;
+    right: -10px;
+    background: #bf953f;
+    color: #000;
+    padding: 10px 25px;
+    font-weight: 800;
+    font-size: 0.8rem;
+    transform: rotate(-2deg);
+    box-shadow: 10px 10px 30px rgba(0,0,0,0.5);
+}
+
+
+
+/* --- Welcome Video Section --- */
+.welcome-video-container {
+    position: relative;
+    width: 100%;
+    height: 70vh; /* Takes up 70% of the screen height */
+    overflow: hidden;
+    background: #000;
+    margin-top: 0; /* Sits flush under fixed nav */
+}
+
+.hero-video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* Ensures video fills container without stretching */
+    opacity: 0.6; /* Slight transparency for a moody, luxury look */
+}
+
+.video-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(to bottom, 
+                rgba(0,0,0,0.8) 0%, 
+                transparent 40%, 
+                transparent 60%, 
+                rgba(0,0,0,0.9) 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 2;
+}
+
+.letter-spacing-lg {
+    letter-spacing: 5px;
+}
+
+/* Mouse Scroll Animation */
+.mouse-icon {
+    width: 25px;
+    height: 40px;
+    border: 2px solid rgba(212, 175, 55, 0.5);
+    border-radius: 15px;
+    display: inline-block;
+    position: relative;
+}
+
+.mouse-icon .wheel {
+    width: 4px;
+    height: 8px;
+    background: #bf953f;
+    position: absolute;
+    top: 5px;
+    left: 50%;
+    transform: translateX(-50%);
+    border-radius: 2px;
+    animation: scroll-wheel 1.5s infinite;
+}
+
+@keyframes scroll-wheel {
+    0% { opacity: 1; top: 5px; }
+    100% { opacity: 0; top: 25px; }
+}
+
+/* Ensure reveal-card animations work for the video content */
+.video-content {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: all 1s ease-out;
+}
+
+.video-content.active {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.hero-video {
+    display: block !important;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    background-color: #050505; /* Fallback color while loading */
+}
+
+.welcome-video-container {
+    position: relative;
+    width: 100%;
+    height: 70vh;
+    background: #000; /* Fallback color */
+    overflow: hidden;
+}
+
+.hero-video {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    min-width: 100%;
+    min-height: 100%;
+    width: auto;
+    height: auto;
+    transform: translate(-50%, -50%); /* Centers the video */
+    z-index: 1;
+    object-fit: cover;
+}
+
+.video-overlay {
+    position: relative;
+    z-index: 10; /* Ensures text is on top of the video */
+    height: 100%;
+    display: flex;
+    align-items: center;
+    background: rgba(0, 0, 0, 0.5); /* Darkens video to make white text pop */
+}
